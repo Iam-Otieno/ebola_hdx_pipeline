@@ -6,9 +6,9 @@ An automated pipeline and dashboard that track confirmed Ebola cases and deaths 
 
 ## The problem
 
-- Every incidence of ebola outbreak creates a risk of a potential global outbreak, with regional neighbours being highly exposed.
-- The dashboard gives responders and the public a daily view of confirmed cases and shows which health zones carry the biggest burden..
-- The health zone cases analysis provides insights into differentiated cases burdens, leading to intelliegent resource deployment for the DRC government,NGOs and the WHO.
+- Every Ebola outbreak carries a risk of wider spread, and neighbouring countries are highly exposed.
+- The dashboard gives responders and the public a daily view of confirmed cases and shows which health zones carry the biggest burden.
+- The health zone cases analysis provides insights into differentiated cases burdens, leading to informed resource deployment for the DRC government,NGOs and the WHO.
 
 ## How it works
 
