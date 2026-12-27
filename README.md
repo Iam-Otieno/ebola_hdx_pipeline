@@ -2,11 +2,13 @@
 
 An automated pipeline and dashboard that track confirmed Ebola cases and deaths in the Democratic Republic of the Congo during the 2026 Bundibugyo outbreak.
 
-**Live dashboard:** [ADD YOUR STREAMLIT LINK HERE]
+**Live dashboard:** [https://drc-ebola-bundibugyo-hdx-pipeline.streamlit.app/]
 
 ## The problem
 
-[WRITE THIS YOURSELF: 2 or 3 sentences. Who needs a daily view of this outbreak, and what decision does it help them make? For example: where to focus response teams, or whether growth is speeding up or slowing down.]
+- very incidence of ebola outbreak creates a risk of a potential global outbreak, with regional neighbours being utterly exposed.
+- This dashboard provides a weekly survaillace to WHO, regioanl health miistries and bodies, and the general public with a trusted source of updates for case tracking and preparedness.
+- The regional cases analysis provides insights into differentiated cases burdens, leading to intelliegent resource deployment for the DRC government,NGOs and the WHO.
 
 ## How it works
 
