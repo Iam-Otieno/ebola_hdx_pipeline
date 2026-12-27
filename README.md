@@ -2,13 +2,13 @@
 
 An automated pipeline and dashboard that track confirmed Ebola cases and deaths in the Democratic Republic of the Congo during the 2026 Bundibugyo outbreak.
 
-**Live dashboard:** [https://drc-ebola-bundibugyo-hdx-pipeline.streamlit.app/]
+**Live dashboard:** [Open the dashboard](https://drc-ebola-bundibugyo-hdx-pipeline.streamlit.app/)
 
 ## The problem
 
-- very incidence of ebola outbreak creates a risk of a potential global outbreak, with regional neighbours being utterly exposed.
-- This dashboard provides a weekly survaillace to WHO, regioanl health miistries and bodies, and the general public with a trusted source of updates for case tracking and preparedness.
-- The regional cases analysis provides insights into differentiated cases burdens, leading to intelliegent resource deployment for the DRC government,NGOs and the WHO.
+- Every incidence of ebola outbreak creates a risk of a potential global outbreak, with regional neighbours being highly exposed.
+- The dashboard gives responders and the public a daily view of confirmed cases and shows which health zones carry the biggest burden..
+- The health zone cases analysis provides insights into differentiated cases burdens, leading to intelliegent resource deployment for the DRC government,NGOs and the WHO.
 
 ## How it works
 
@@ -38,8 +38,8 @@ Each record is flagged when:
 
 ## What the data shows
 
-1. As of Dec 27, 20026, the total Confirmed Cases stand at 13,759 (+413 (7-day growth)) with Confirmed Deaths standing at 6,917 which is a Case Fatality Rate (CFR) of 50.3%.
-2. The most affected affected region is Bunio, with 2315 confirmed cases, with regions such Ango and Goma being the least affected, with 1 confirmed case each.
+1. As of Dec 21, 2026, the total Confirmed Cases stand at 13,759 (+413 (7-day growth)) with Confirmed Deaths standing at 6,917 which is a Case Fatality Rate (CFR) of 50.3%.
+2. The most affected health zone is Bunia, with 2315 confirmed cases, seven health zones have 1 confirmed case each.
 
 ## Limitations
 
