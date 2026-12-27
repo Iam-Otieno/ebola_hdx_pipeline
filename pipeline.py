@@ -125,8 +125,12 @@ def load_and_update_excel(df_clean: pd.DataFrame, excel_path: str):
     latest_date = df_clean['reference_date'].max()
     latest_date_str = latest_date.strftime('%Y-%m-%d')
 
-    cases_df = df_clean[(df_clean['measure'] == 'cases') & (df_clean['case_classification'] == 'confirmed')]
-    deaths_df = df_clean[(df_clean['measure'] == 'deaths') & (df_clean['case_classification'] == 'confirmed')]
+    # The source holds a national total (location_level 0) AND the health zones
+    # (location_level 3). Summing both double counts, so headline figures use
+    # the national row only.
+    national_df = df_clean[df_clean['location_level'] == 0]
+    cases_df = national_df[(national_df['measure'] == 'cases') & (national_df['case_classification'] == 'confirmed')]
+    deaths_df = national_df[(national_df['measure'] == 'deaths') & (national_df['case_classification'] == 'confirmed')]
 
     daily_cases = cases_df.groupby('reference_date')['value'].sum()
     daily_deaths = deaths_df.groupby('reference_date')['value'].sum()
@@ -197,3 +201,4 @@ if __name__ == "__main__":
 
     except Exception as e:
         print(f"\n❌ PIPELINE FAILED: {str(e)}")
+        sys.exit(1)  # make GitHub Actions show a red run when the pipeline fails

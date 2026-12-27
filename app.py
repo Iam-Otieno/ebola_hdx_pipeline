@@ -36,7 +36,10 @@ latest_date = df['reference_date'].max()
 st.sidebar.success(f"**Data Cutoff Date:** {latest_date.strftime('%Y-%m-%d')}")
 
 # Filter by Location
-all_locations = sorted(df['location_name'].dropna().unique())
+# Health zones only (level 3). Level 0 is the national total.
+zones_df = df[df['location_level'] == 3]
+national_df = df[df['location_level'] == 0]
+all_locations = sorted(zones_df['location_name'].dropna().unique())
 selected_locations = st.sidebar.multiselect(
     "Filter by Health Zone / Location:",
     options=all_locations,
@@ -46,7 +49,7 @@ selected_locations = st.sidebar.multiselect(
 if not selected_locations:
     selected_locations = all_locations
 
-filtered_df = df[df['location_name'].isin(selected_locations)]
+filtered_df = zones_df[zones_df['location_name'].isin(selected_locations)]
 
 # --- MAIN DASHBOARD HEADER ---
 st.title("📡 DRC Ebola Epidemiological Live Surveillance")
@@ -57,8 +60,9 @@ st.markdown(
 st.markdown("---")
 
 # --- TOP KPI METRICS CARDS ---
-confirmed_cases_df = df[(df['measure'] == 'cases') & (df['case_classification'] == 'confirmed')]
-confirmed_deaths_df = df[(df['measure'] == 'deaths') & (df['case_classification'] == 'confirmed')]
+# Headline figures use the national row only, so zones are not added on top of the total.
+confirmed_cases_df = national_df[(national_df['measure'] == 'cases') & (national_df['case_classification'] == 'confirmed')]
+confirmed_deaths_df = national_df[(national_df['measure'] == 'deaths') & (national_df['case_classification'] == 'confirmed')]
 
 daily_cases = confirmed_cases_df.groupby('reference_date')['value'].sum()
 daily_deaths = confirmed_deaths_df.groupby('reference_date')['value'].sum()
@@ -150,4 +154,4 @@ with tab3:
 st.markdown("---")
 st.caption("🤖 Data Pipeline Engine: Python / Pandas / HDX API | Deployed via Streamlit & GitHub Actions")
 
-st.caption("📝 Data Source: https://hdx.rdc.go.ug/dataset/republique-democratique-du-congo-cas-et-deces-d-ebola")
+st.caption("📝 Data Source: https://data.humdata.org/dataset/republique-democratique-du-congo-cas-et-deces-d-ebola")
